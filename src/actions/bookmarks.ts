@@ -2,16 +2,20 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
+
+const bookmarkSchema = z.object({
+    title: z.string().min(1, "Title is required"),
+    url: z.string().url("Invalid URL format"),
+})
 
 export async function createBookmark(formData: { title: string; url: string }) {
     const supabase = await createClient()
 
-
-    // Validate URL
-    try {
-        new URL(formData.url)
-    } catch (e) {
-        throw new Error('Invalid URL')
+    // Validate Input
+    const validation = bookmarkSchema.safeParse(formData)
+    if (!validation.success) {
+        throw new Error(validation.error.issues[0].message)
     }
 
     const {
@@ -24,8 +28,9 @@ export async function createBookmark(formData: { title: string; url: string }) {
         .from('bookmarks')
         .insert([
             {
-                title: formData.title,
-                url: formData.url, user_id: user.id,
+                title: validation.data.title,
+                url: validation.data.url,
+                user_id: user.id,
             },
         ])
         .select()
@@ -33,7 +38,7 @@ export async function createBookmark(formData: { title: string; url: string }) {
 
     if (error) {
         console.error('Error creating bookmark:', error)
-        throw new Error('Could not create bookmark')
+        throw new Error('Database error: ' + error.message)
     }
 
     revalidatePath('/dashboard')

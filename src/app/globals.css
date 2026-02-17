@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #e5e5e5;
+  --card: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.15);
+  --muted-foreground: #888888;
+  --error: #ef4444;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-error: var(--error);
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-mono);
+}
+
+/* UI Overrides for Terminal Aesthetic */
+.rounded-xl {
+  border-radius: 0.125rem !important; /* Minimal rounding */
+}
+.rounded-md {
+  border-radius: 0.125rem !important;
+}
+.rounded-lg {
+  border-radius: 0.125rem !important;
+}
+
+.border {
+  border-color: var(--border) !important;
+}
+
+.border-dashed {
+  border-style: dashed !important;
+  border-color: var(--border) !important;
+}
+
+.shadow-sm, .shadow-md {
+  box-shadow: none !important; /* No shadows for terminal aesthetic */
+}
+
+input, button {
+  font-family: var(--font-mono);
+}
+
+/* Custom terminal-style scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--card);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: white;
 }
