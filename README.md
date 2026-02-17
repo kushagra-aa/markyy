@@ -4,7 +4,7 @@ Markyy is a production-ready, minimal bookmark manager focused on security, spee
 
 ## Live Demo
 
-**Deployment URL:** [Add Vercel URL Here]
+**Deployment URL:** https://markyy-k.vercel.app/
 
 _Note: Access requires a Google account for authentication._
 
